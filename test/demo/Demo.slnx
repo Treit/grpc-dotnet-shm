@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="WorkerApp/WorkerApp.csproj" />
+  <Project Path="MonitorApp/MonitorApp.csproj" />
+</Solution>

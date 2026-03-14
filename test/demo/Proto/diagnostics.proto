@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package diagnostics;
+
+service ProcessMonitor {
+  rpc StreamStats (StatsRequest) returns (stream ProcessStats);
+}
+
+message StatsRequest {
+  int32 interval_ms = 1;
+}
+
+message ProcessStats {
+  int64 working_set_bytes = 1;
+  int64 gc_total_memory = 2;
+  int32 gc_gen0_collections = 3;
+  int32 gc_gen1_collections = 4;
+  int32 gc_gen2_collections = 5;
+  int32 thread_pool_threads = 6;
+  int64 thread_pool_pending_work_items = 7;
+  int64 thread_pool_completed_work_items = 8;
+  int32 active_tasks = 9;
+  double cpu_time_seconds = 10;
+  int64 gc_heap_size = 11;
+  int64 gc_allocated_bytes = 12;
+  string timestamp = 13;
+}
